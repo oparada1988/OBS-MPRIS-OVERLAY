@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MPRIS OBS Overlay</title>
+  <link rel="stylesheet" href="/overlay.css" />
+</head>
+<body class="style-glass surface-dark align-left">
+  <div id="preview-bar" class="preview-bar" hidden>
+    <span class="preview-title">OBS Transparency Preview</span>
+    <span id="preview-dims" class="preview-dims">Recommended OBS Size: 520 × 156</span>
+  </div>
+
+  <main id="stage" class="stage">
+    <section id="card" class="card is-hidden" aria-live="polite">
+      <div id="backdrop" class="card-backdrop"></div>
+
+      <div id="art-container" class="art-container">
+        <div class="vinyl-disc" aria-hidden="true">
+          <div class="vinyl-grooves"></div>
+          <div class="vinyl-label">
+            <img id="vinyl-art" alt="" crossorigin="anonymous" />
+          </div>
+          <div class="vinyl-spindle"></div>
+        </div>
+        <div class="art-frame">
+          <img id="cover-art" class="cover-art" alt="Album Art" crossorigin="anonymous" />
+          <div id="art-fallback" class="art-fallback" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="meta-col">
+        <div class="top-row">
+          <span id="player-badge" class="player-badge">
+            <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="player-name">Player</span>
+          </span>
+        </div>
+
+        <div class="title-wrap" id="title-wrap">
+          <div class="marquee-track" id="title-marquee">
+            <span id="track-title" class="track-title">Nothing Playing</span>
+          </div>
+        </div>
+
+        <div class="sub-row">
+          <span id="track-artist" class="track-artist">Start any MPRIS player</span>
+          <span id="album-sep" class="album-sep" hidden>•</span>
+          <span id="track-album" class="track-album" hidden></span>
+        </div>
+
+        <div id="progress-wrap" class="progress-wrap">
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="time-row">
+            <span id="time-elapsed">0:00</span>
+            <span id="time-total">0:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="compact-progress" class="compact-progress" aria-hidden="true">
+        <div id="compact-progress-fill" class="compact-progress-fill"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/overlay.js"></script>
+</body>
+</html>
